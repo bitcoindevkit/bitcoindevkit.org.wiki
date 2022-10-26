@@ -1,4 +1,4 @@
-= Appendix F: Bitcoin Dev Kit and `bdk-cli`
+= Appendix F: Bitcoin Dev Kit and BDK-CLI
 
 == What is Bitcoin Dev Kit
 
