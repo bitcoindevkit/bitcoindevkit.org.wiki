@@ -1,13 +1,187 @@
-= Appendix F: Bitcoin Dev Kit, bdk-cli
+= Appendix F: Bitcoin Dev Kit and `bdk-cli`
 
 == What is Bitcoin Dev Kit
-[Bitcoin Dev Kit]("URL") is a set of tools and libraries used to create Bitcoin descriptor based wallets. The `bdk` library is written in Rust and can easily integrate Bitcoin wallet features to any application. BDK also has [language-bindings]() that allow developers to create bitcoin wallets in their native language such as Kotlin/Java, Swift, Python, ReactNative and Flutter. BDK is designed to be modular and supports different blockchain clients for syncing wallet transactions, such as Electrum and custom databases for storing wallet data. This allows the developer to choose the components that are right for their application.
 
-=== bdk features
-- table of features gohere
-# What is bdk-cli
+The https://bitcoindevkit.org/:[Bitcoin Dev Kit] project is a set of libraries and tools used to create Bitcoin descriptor based wallets. The core https://github.com/bitcoindevkit/bdk:[`bdk`] library is written in Rust and can easily integrate Bitcoin wallet features in to any application. BDK also provides language-bindings via the https://github.com/bitcoindevkit/bdk-ffi:[`bdk-ffi`] project that allow developers to create bitcoin wallets in their native language such as Kotlin/Java, Swift, and Python. BDK is designed to be modular and supports different blockchain clients for syncing wallet transactions, such as Electrum and custom databases for storing wallet data. This allows the developer to choose the components that are right for their application.
 
-`bdk-cli` is a powerful lightweight command-line application for Bitcoin wallet testing, prototyping bdk functionalities and education. Bdk-cli uses the latest bdk API’s to create mini-script based HD wallets. 
+=== BDK library features
+
+Below is a summary of BDK library features. All features and the most flexibility can be found by using the core Rust based library. A large subset of features are also provided to application developers via the Kotlin and Swift language bindings, and via Python for experimenting and scripting. The Kotlin and Swift versions of BDK are also packaged for mobile developers to easily include in their Android or iOS projects.
+
+[frame=all, grid=all]
+[%header, cols="1,1,1,1,1"]
+|===
+| 
+|Rust
+|Kotlin
+|Swift
+|Python 
+
+|https://bitcoindevkit.org/descriptors/:[Descriptor] defined spending conditions
+|✓
+|✓
+|✓
+|✓
+
+|Top level descriptor and address types +
+   * Legacy: PK, PKH, SH(WPKH), SH(WSH), SH +
+   * Segwitv0 (Bech32): WPKH, WSH +
+   * Segwitv1 (Bech32m, Taproot): TR +
+|✓ 
+|✓
+|✓
+|✓
+
+| Hierarchical Deterministic (HD) key paths
+|✓
+|✓
+|✓
+|✓
+
+| Networks: regtest, signet, testnet, bitcoin
+|✓
+|✓
+|✓
+|✓
+
+| Pluggable blockchain clients +
+  * Electrum, optional SOCKS5 proxy +
+  * Esplora, optional SOCKS5 proxy +
+  * Received TX verified against core consensus rules +
+  * SOCKS5 Proxy configuration +
+|✓
+|✓
+|✓
+|✓
+
+| Generate/restore master key mnemonic +
+  * 12-24 words with optional password +
+|✓
+|✓
+|✓
+|✓
+
+| Pluggable databases for wallet data +
+  * SQLite +
+  * Memory +
+|✓
+|✓
+|✓
+|✓
+
+| Wallet functions +
+  * Get new address +
+  * List Transactions +
+  * Get Balance +
+  * Create, sign, combine and Finalize PSBT +
+  * Branch and bound coin selection +
+  * Sync blockchain data +
+  * Manual coin control +
+  * Drain wallet +
+  * Replace by Fee (RBF) +
+  * Child pays for parent (CPFP) +
+  * Single recipient and amount +
+  * Multiple recipients and amounts (batch payment) +
+  * Add OP_RETURN output +
+  * Set TX fee rate or absolute fee +
+|✓
+|✓
+|✓
+|✓
+
+| Linux, MacOS Support
+|✓
+|✓
+|✓
+|✓
+
+| Android Support
+|
+|✓
+|
+|
+
+| iOS Support
+|
+|
+|✓
+|
+
+| Descriptor templates +
+  * BIP44 (PKH), BIP49 (SH_WPKH), BIP84 (WPKH) +
+|✓
+|
+|
+|
+
+| Pluggable blockchain clients +
+  * Compact block filters, single peer +
+  * Core RPC, cookie or passwd auth +
+|✓
+|
+|
+|
+
+| Pluggable coin selection +
+  * Custom user provided algorithm +
+  * Oldest first +
+  * Largest first (for testing) +
+|✓
+|
+|
+|
+
+| Pluggable signers +
+   * HWI (desktop) +
+|✓
+|
+|
+|
+
+| Extract and display spending policies
+|✓
+|
+|
+|
+
+| More wallet functions +
+  * RBF with optional output shrinking +
+  * Select descriptor spending policy path +
+  * Add foreign UTXOs +
+|✓
+|
+|
+|
+
+| Compile spending policy to https://bitcoin.sipa.be/miniscript/:[miniscript]
+|✓
+|
+|
+|
+
+| View descriptor spending policy
+|✓
+|
+|
+|
+
+| Blocking or async IO
+|✓
+|
+|
+|
+
+| Wasm compatible (Esplora blockchain client only)
+|✓
+|
+|
+|
+
+|=== 
+
+== What is BDK-CLI
+
+The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful lightweight command-line application for Bitcoin wallet testing, prototyping bdk functionalities and education. BDK-CLI uses the latest BDK library API’s to create mini-script based HD wallets. 
 
 ---
 
