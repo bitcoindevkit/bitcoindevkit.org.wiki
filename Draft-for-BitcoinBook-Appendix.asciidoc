@@ -310,25 +310,24 @@ $ brew home install
 ====
 
 
+## Wallet example 1
+### Airgapped wallet app:
+Install the `default` feature to use `bdk-cli` as an airgapped wallet which uses functions that do not require a network connection.
 
-### Airgapped wallet - app `default` features
-Install the `default` feature to use `bdk-cli` as an airgapped wallet and use wallet functions that do not require network connection.
 
+#### install method: `default` features
 ```zsh!
 # install bdk-cli with default features
 # make sure you are in bdk-cli folder
         
-$ cargo install --git https://github.com/bitcoindevkit/bdk-cli --features default --version 0.6.0 bdk-cli
+$ cargo install --path . --features default --version 0.6.0 bdk-cli
         
 ```
-
-Example commands possible with default features : 
+The following command will do two main things
+1) generate a fresh mnemonic and xprv
+2) create descriptor for a single signature wallet
 
 ```zsh!
-
-## the following command will do two main things
-## 1) generate a fresh mnemonic and xprv
-## 2) create descriptor for asingle sig wallet
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 
@@ -340,8 +339,10 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
   "xprv": "tprv8ZgxMBicQKsPfEPYr6ArHsAZUfjnTuHsuCnMP4FwLCSiZFTxWmiihHz5iR2jiQoh9b6PREJJt3d3azJH44s32kb6UiMmMxpsbe9YEteBx4Q"
 }
 
+```
 
-## 3) create receive address
+3) create receive address
+```zsh!
 
 $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
@@ -354,11 +355,14 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 ```
 
 
-
 ---
-### SingleSig Wallet with `electrum` testnet backend
 
-  
+## app wallet example 2
+### Single Signature Wallet with `electrum` testnet backend
+
+
+#### install method: `electrum`,`compiler`,`repl` features
+
 ```zsh!
 # install with features enabled
 # electrum , compiler, and repl fetatures enabled
@@ -368,12 +372,11 @@ $ cargo install --git https://github.com/bitcoindevkit/bdk-cli --features electr
         
 ````
 
-example of command-line usage:
+#### example command-line usage:
 
+1) generate a fresh mnemonic and xprv
+2) create descriptor for single sig P2WPKH address
 ```zsh!
-## the following command will do two things
-## 1) generate fresh mnemonic and xprv
-## 2) create descriptor for single sig P2WPKH 
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 
@@ -388,7 +391,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 ```
 
-### enter bdk-cli repl mode 
+3) enter repl mode
 
 ```zsh!
 
@@ -407,19 +410,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 ## check the balance
 >> wallet get_balance
 
-## output not confirmed
-
-{
-  "satoshi": {
-    "confirmed": 0,
-    "immature": 0,
-    "trusted_pending": 0,
-    "untrusted_pending": 3175073
-  }
-}
-
-
-## check balance again balance is confirmed
+## check balance is confirmed
 
 {
   "satoshi": {
@@ -429,6 +420,13 @@ $ bdk-cli repl --descriptor $my_descriptor
     "untrusted_pending": 0
   }
 }
+
+
+
+```
+4) create transaction
+```zsh!
+
 
 ## create a transaction
 >> wallet create_tx --to testnet_address_here:amount_sats 
@@ -449,7 +447,11 @@ $ bdk-cli repl --descriptor $my_descriptor
   },
   "psbt": "cHNidP8BAFIBAAAAAY8caoAKaPG5UVgswfNk0Opk9L0eufBxk46W3TLBQf3CAQAAAAD+////ATNyMAAAAAAAFgAU/52lZ+YvMOqGVPodX71HvvjjvhMZSSQAAAEA3gIAAAAAAQG1KMBiCR5bXpwrrHjgQcakJFF4KtpSkgtCHEh1eyNb8wAAAAAA/v///wLjgpovAgAAABYAFDQaHFFtWVZTPPdHtDN0UP4kZePgoXIwAAAAAAAWABRVSG8mMTdFfDgIySj8Fcub8VXClgJHMEQCIHo/of45qxiExXS2v09sKRsi3rFUroqhyXymYWQ+2XNVAiAu1jAN3IllwUGIOQbOi7FlAVe9dU2jIBVW/wIhzkDkDAEhAh5bClVJE4c4aWTghYwYA6YqVa5/m/rDGltJ0pe7dXfLGUkkAAEBH6FyMAAAAAAAFgAUVUhvJjE3RXw4CMko/BXLm/FVwpYiBgNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6hhMXdOSVAAAgAEAAIAAAACAAAAAAAEAAAAAAA=="
 }
+```
 
+
+5) sign transaction
+```zsh!
 ## sign transaction 
 >> wallet sign --psbt $psbt 
 
@@ -460,8 +462,10 @@ $ bdk-cli repl --descriptor $my_descriptor
   "psbt": "cHNidP8BAFIBAAAAAY8caoAKaPG5UVgswfNk0Opk9L0eufBxk46W3TLBQf3CAQAAAAD+////ATNyMAAAAAAAFgAU/52lZ+YvMOqGVPodX71HvvjjvhMZSSQAAAEA3gIAAAAAAQG1KMBiCR5bXpwrrHjgQcakJFF4KtpSkgtCHEh1eyNb8wAAAAAA/v///wLjgpovAgAAABYAFDQaHFFtWVZTPPdHtDN0UP4kZePgoXIwAAAAAAAWABRVSG8mMTdFfDgIySj8Fcub8VXClgJHMEQCIHo/of45qxiExXS2v09sKRsi3rFUroqhyXymYWQ+2XNVAiAu1jAN3IllwUGIOQbOi7FlAVe9dU2jIBVW/wIhzkDkDAEhAh5bClVJE4c4aWTghYwYA6YqVa5/m/rDGltJ0pe7dXfLGUkkAAEBH6FyMAAAAAAAFgAUVUhvJjE3RXw4CMko/BXLm/FVwpYiBgNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6hhMXdOSVAAAgAEAAIAAAACAAAAAAAEAAAABBwABCGsCRzBEAiAy7FAG3flAh34nqWAfvowo4sVI9ek8RvE3Og4YM4lIBQIgENNu7i72WoT82tmmb8Y+xFLRpJxoErHJF4kgM+HPuooBIQNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6gAA"
 }
 
-## broadcast transaction
->> wallet broadcast --psbt $signed_psbt 
+```
+6)  broadcast transaction
+```zsh!
+>> wallet broadcast --psbt $signed_psbt
 
 ## output broadcast transaction
 
@@ -469,24 +473,32 @@ $ bdk-cli repl --descriptor $my_descriptor
   "txid": "399953875baee25616ad356fd92ca368d50fe957342024b8f70bf47d7bef45f8"
 }
 
+
 ```
 
- Auto deploys a regtest bitcoind node, connects the wallet, and exposes core rpc commands via bdk-cli node subcommands.
+
 
 ---
+
+## Wallet example 3
 ### bdk-cli with `bitcoin-regtest` 
-- Feature deploys `bitcoind` regtest node, connects to wallet, and exposes rpc commands via bdk-cli `node` subcommands. 
-- The `bdk-cli` wallet and `bitcoind` wallet are able to interact perfect for quick testing. 
+Note : This feature deploys a `bitcoind` regtest node, intializes the wallet, and exposes the rpc commands via `node` subcommands. The `bdk-cli` wallet and `node` wallet are now able to interact making it suitable for quick wallet testing. 
 
-Example: bdk-cli wallet and bitcoind automated node 
+#### example command-line usage:
+
+1. Generate mnemonic and xprv
+
 ```zsh!
-# install bdk-cli with feature  bitcoind regtest mode
+## Make sure to be inside the local bdk-cli folder
+## To install bdk-cli with feature bitcoind regtest mode
 
-$ cargo install --git https://github.com/bitcoindevkit/bdk-cli --features regtest-bitcoin,compiler,repl,sqlite-db  --version 0.6.0 bdk-cli
+$ cargo install --path . --features regtest-bitcoin,compiler,repl,sqlite-db  --version 0.6.0 bdk-cli
 
-## generate fresh mnemonic and xprv
+## After Installatation
+## Generate a new mnemonic and xprv
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
+
 
 ## command output
 
@@ -499,7 +511,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 ```
 
 
-## enter repl mode 
+2. enter repl mode
 
 ```zsh!
 $ bdk-cli --network regtest repl --descriptor $my_descriptor
@@ -508,31 +520,121 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 
 >>
 
+```
+
+3. Generate regtest blocks using Node
+```
+
 ## generate 101 blocks via node command
 
 >> node generate 101
 
-## output 
+## output
+
+[
+  "0fe8d1b9331a8adab5742dabd57a7b3348b241f6674a862f17dbe9f48a8e38d9",
+  "313a0d671b12ad3bfbc700c7202ab115d21567f86961c0e8770c37732ded8854",
+  "5f115bf98690660e9b6d519d6fb7008c97bf782c2046d55967fef3182ec69f6b",
+  "5d239915fa42320718c6f8c7981216f546d0af9433b70b19f81797c8c53b7f06",
+  "786f8e7b0b7e2dc3fa5a0f115eaf91bd2b49e7c50d888c4e76012035b3fe4aed",
+  "30e6765cbd189a018cb0cf9518f13fc5b6b8cbc8a5cafe9e4402b6313faff9e9",
+  "6f85ad3626b3b6af33ad9c30c828018406dda6790bab49c13eb4140c9b8f802a",
+  "7810f479178d11e682d91a5647c5df06b8744db4408cce62c1ec330873752b35",
+  "5d1f27aef1f822f2779a56cdd25249aabc40d6c3115d3c64094c5d8380f9835e",
+  "039aae8d8a55a1d5415e2d6951cabcc48575d78490ad47c1da1c86dfb1594df0"
+  ...
+]
+```
+
+4) Get balance from Node wallet
+
+```
+## get balance from bitcoind wallet
+
+>> node getbalance
 
 
-## check balance from regtest mining
+## output
+"50.00000000 BTC"
 
->> node checkbalance
+## to get balance of bdk-cli wallet
+## first sync
+## second get balance
+```
+5) Get balance from bdk-cli wallet
+```
 
+>> wallet sync
+
+## output
+
+{}
+
+## bdk-cli wallet get balance
+
+wallet get_balance
+
+##output
+
+{
+  "satoshi": {
+    "confirmed": 0,
+    "immature": 0,
+    "trusted_pending": 0,
+    "untrusted_pending": 0
+  }
+}
+
+```
+
+6) Generate address for bdk-cli wallet
+
+```
 ## generate bdk-cli wallet address
->> wallet generate_new_address
+>> wallet get_new_address
 
+## output
+
+{
+  "address": "bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht"
+}
+````
+7) Send funds via Node wallet to bdk-cli wallet
+```
 ## send funds from node to bdk-cli wallet 
 
->> node sendtoaddress address:amt
+>> node sendtoaddress bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht:100000000
+"bede5951fbb500ab97d0048844560699576c1ac0c5f14c91ae6f88adfd589d38
 
 ## generate another block to process transaction
 
 >> node generateblock 1
 
-## sy
+```
 
+8) Verify the bdk-cli wallet if transaction was succcessful
+```
 
+## sync bdk-cli wallet again to confirm transaction processed in block
+
+>> wallet sync 
+
+## output
+
+{}
+
+## check bdk-cli balance
+
+>> wallet get_balance
+
+{
+  "satoshi": {
+    "confirmed": 100000000,
+    "immature": 0,
+    "trusted_pending": 0,
+    "untrusted_pending": 0
+  }
+}
 ## 
 
         
@@ -541,12 +643,8 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 ---
 
 
-## bdk-cli features 
+## HELP for bdk command-line modules
 
-
-## bdk-cli subcommand help
-
-## command-line modules
 ### WALLET 
 
 
@@ -602,6 +700,7 @@ SUBCOMMANDS:
 ### REPL
 
 ```zsh!
+
 USAGE:
     bdk-cli repl [FLAGS] [OPTIONS] --descriptor <DESCRIPTOR>
 
@@ -649,6 +748,27 @@ OPTIONS:
 
 ### Node
 
+```zsh!
+
+node 0.6.0
+Backend Node operation subcommands
+
+USAGE:
+    node <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+SUBCOMMANDS:
+    generate         Generate given number of blocks and fund the internal wallet with coinbases
+    getbalance       Get Wallet balance
+    getinfo          Get info
+    getnewaddress    Get new address from node's test wallet
+    help             Prints this message or the help of the given subcommand(s)
+    sendtoaddress    Send to an external wallet address
+    
+```
 
 
 ### links to bdk libraries
@@ -659,3 +779,6 @@ OPTIONS:
 
 
 ### links resources 
+
+##### include command to erase old wallets
+`rm -rf ~/.bdk-bitcoin`
