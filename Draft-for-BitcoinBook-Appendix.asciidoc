@@ -186,12 +186,78 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 ---
 
 
-
 == How to use bdk-cli
-=== what features does bdk-cli app has
+=== `bdk-cli` optional features:
+---
+=== Database options:
+[%header,cols=2*] 
+|===
+|name of feature:
+|description:
 
-bdk-cli can be compiled with different features to suit your experimental needs. 
-The following options are available while installing.
+|`key-value-db` 
+|Sets the wallet databse to a sled db.
+
+|`sqlite-db`
+|Sets the wallet databse to a sqlite3 db.
+|===
+
+=== Blockchain Backend options:
+[%header,cols=2*] 
+|===
+|name of feature:
+|description:
+
+|`rpc` 
+|Connects the wallet to bitcoin core via RPC.
+
+|`electrum`
+|Connects the wallet to an electrum server.
+
+|`esplora-ureq`
+|Connects the wallet to an esplora server synchronously
+
+
+|`esplora-reqwest`
+|Connects the wallet to an esplora server asynchronously
+
+|`compact_filters`
+|Deploy a BIP-157 node to get blockchain data from the bitcoin p2p network.
+|===
+
+
+=== Extra  Utility Tools:
+[%header,cols=2*] 
+|===
+|name of feature:
+|description:
+
+|`repl` 
+|use bdk-cli as a REPL shell for useful quick manual testing of wallet operations.
+
+|`compiler`
+|create spending policies using miniscript compiler
+
+|`verify`
+| Uses bitcoin consensus to verify transaction at every sync call of the wallet.
+
+|`reserves`
+| opens up bdk-cli Proof of Reserves operation commands using the bdk-resrves plugin. (requires the electurm feature) 
+|===
+
+=== Automated Node Backend:
+[%header,cols=2*] 
+|===
+|name of feature:
+|description:
+| `regtest-bitcoin`
+| Auto deploys a regtest bitciond node, connects the wallet, and exposes core rpc commands via bdk-cli node subcommands.
+|`regtest-electrum`
+| Auto deploys electrsd and connected bitcoind nodes, exposes core rpc comamnds via bdk-cli node and providesa wallet connected to local electrsd.
+|===
+
+
+::: DELETE BELOW::::
 
 **Default options:**
 
@@ -221,6 +287,7 @@ The following options are available while installing.
         `regtest-electrum` : Auto deploys electrsd and connected bitcoind nodes, exposes core rpc commands via bdk-cli node and provides a wallet connected to the local electrsd.
 
 
+::: DELETE ABOVE::::
 
 ---
 === pre-requisites to install bdk-cli
