@@ -261,19 +261,19 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 |===
 
 
-
-=== Installation requirements
-- Linux or macOS machine
-- Install Rust
+---
+=== Installation pre-requisites
+- [ ] Linux or macOS machine
+- [ ] Install Rust
 
 ```zsh
 # install rust using rustup
 
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ```
 
-[ ] Install sqlite3
+- [ ] Install sqlite3
 ```zsh!
 #sqlite is a database
 
@@ -285,7 +285,7 @@ $ brew sqlite
 
 ```
  
-[ ] Install `jq` 
+- [ ] Install `jq` 
 
 ```zsh!
 # jq is a tool used for data parsing
@@ -297,21 +297,19 @@ $ apt install jq
 $ brew home install
 ```
 
-- :::::: DELETE THIS PART, I think so...:::::::::::::::
-- Clone `bdk-cli` repo to a local directory
-
-```bash!
-# clone bdk-cli repo folder 
-
-$ git clone https://github.com/bitcoindevkit/bdk-cli
-
-```
 ---
 
 
-=== `bdk-cli` installation Instructions:
 
+== `bdk-cli` installation Instructions:
+
+[NOTE]
+====
  Note: `bdk-cli` can be compiled with optional features to suit your experimental needs. 
+
+====
+
+
 
 ### Airgapped wallet - app `default` features
 Install the `default` feature to use `bdk-cli` as an airgapped wallet and use wallet functions that do not require network connection.
