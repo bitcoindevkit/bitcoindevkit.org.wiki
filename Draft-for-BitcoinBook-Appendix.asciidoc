@@ -377,7 +377,7 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 # electrum , compiler, and repl fetatures enabled
 
 
-$ cargo install --git https://github.com/bitcoindevkit/bdk-cli --features electrum,compiler,repl  --version 0.6.0 bdk-cli
+$ cargo install --path . --features electrum,compiler,repl  --version 0.6.0 bdk-cli
         
 ````
 
