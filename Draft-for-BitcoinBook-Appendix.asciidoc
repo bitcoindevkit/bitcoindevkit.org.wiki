@@ -297,6 +297,15 @@ $ apt install jq
 $ brew home install
 ```
 
+- [ ] Clone `bdk-cli` repo to a local directory
+
+```bash!
+# clone bdk-cli repo folder 
+
+
+$ git clone https://github.com/bitcoindevkit/bdk-cli
+
+```
 ---
 
 
