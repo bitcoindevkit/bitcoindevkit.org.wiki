@@ -294,7 +294,7 @@ $ brew sqlite
 $ apt install jq
 
 # macOS machine
-$ brew home install
+$ brew install jq
 ```
 
 - [ ] Clone `bdk-cli` repo to a local directory
@@ -659,7 +659,7 @@ wallet get_balance
 ### WALLET 
 
 
-```zsh!
+```!
 
 USAGE:
     wallet <SUBCOMMAND>
@@ -691,7 +691,7 @@ SUBCOMMANDS:
 
 ### KEY
 
-```zsh!
+```!
 
 USAGE:
     key <SUBCOMMAND>
@@ -711,7 +711,7 @@ SUBCOMMANDS:
 
 ### REPL
 
-```zsh!
+```!
 
 USAGE:
     bdk-cli repl [FLAGS] [OPTIONS] --descriptor <DESCRIPTOR>
@@ -760,7 +760,7 @@ OPTIONS:
 
 ### Node
 
-```zsh!
+```!
 
 node 0.6.0
 Backend Node operation subcommands
