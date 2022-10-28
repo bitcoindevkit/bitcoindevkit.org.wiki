@@ -607,8 +607,12 @@ wallet get_balance
 {
   "address": "bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht"
 }
-````
+```
+
+
+
 7) Send funds via Node wallet to bdk-cli wallet
+
 ```
 ## send funds from node to bdk-cli wallet 
 
@@ -618,10 +622,10 @@ wallet get_balance
 ## generate another block to process transaction
 
 >> node generateblock 1
-
 ```
 
 8) Verify the bdk-cli wallet if transaction was succcessful
+
 ```
 
 ## sync bdk-cli wallet again to confirm transaction processed in block
@@ -644,10 +648,8 @@ wallet get_balance
     "untrusted_pending": 0
   }
 }
-## 
-
         
-````
+```
 
 ---
 
@@ -706,6 +708,7 @@ SUBCOMMANDS:
     restore     Restore a master extended key from seed backup mnemonic words
 
 ```
+
 ### REPL
 
 ```zsh!
