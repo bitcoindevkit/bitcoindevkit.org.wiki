@@ -784,10 +784,16 @@ SUBCOMMANDS:
 
 
 ### links to bdk libraries
-- bdk
-- python
-- kotlin
-- swift
+
+https://bitcoindevkit.org/[Bitcoin Dev Kit Site]
+
+https://github.com/bitcoindevkit[Bitcoin Dev Kit Github]
+
+https://github.com/bitcoindevkit/bdk[BDK Main Rust Library]
+
+https://github.com/bitcoindevkit/bdk-ffi[BDK Language Bindings]
+
+https://github.com/bitcoindevkit/bdk-cli[BDK command-line]
 
 
 ### links resources 
