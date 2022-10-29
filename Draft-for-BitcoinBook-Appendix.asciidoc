@@ -258,11 +258,11 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 | `regtest-bitcoin`
 | Auto deploys a regtest bitciond node, connects the wallet, and exposes core RPC commands via `node` subcommands
 |`regtest-electrum`
-| Auto deploys connected electrsd and bitcoind nodes, exposes core RPC comamnds via `node` subcommands
+| Auto deploys connected electrsd and bitcoind nodes, exposes core RPC commands via `node` subcommands
 |===
 
 ---
-=== Installation pre-requisites
+=== Installation prerequisites
 - [ ] Linux or macOS machine
 - [ ] Install Rust
 
@@ -308,8 +308,6 @@ $ git clone https://github.com/bitcoindevkit/bdk-cli
 ```
 ---
 
-
-
 == `bdk-cli` installation Instructions
 
 [NOTE]
@@ -317,7 +315,6 @@ $ git clone https://github.com/bitcoindevkit/bdk-cli
  Note: `bdk-cli` can be compiled with optional features to suit your experimental needs. 
 
 ====
-
 
 ## Wallet example 1
 ### Airgapped wallet app:
@@ -362,7 +359,6 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 }
 
 ```
-
 
 ---
 
@@ -518,7 +514,6 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 }
 
 ```
-
 
 2. enter repl mode
 
