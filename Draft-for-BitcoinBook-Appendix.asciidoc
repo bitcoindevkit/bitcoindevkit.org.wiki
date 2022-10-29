@@ -256,9 +256,9 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 |Feature
 |Description
 | `regtest-bitcoin`
-| Auto deploys a regtest bitciond node, connects the wallet, and exposes core RPC commands via 'node' subcommands
+| Auto deploys a regtest bitciond node, connects the wallet, and exposes core RPC commands via `node` subcommands
 |`regtest-electrum`
-| Auto deploys electrsd and connected bitcoind nodes, exposes core RPC comamnds via `node` subcommands and connected local electrsd
+| Auto deploys connected electrsd and bitcoind nodes, exposes core RPC comamnds via `node` subcommands
 |===
 
 ---
