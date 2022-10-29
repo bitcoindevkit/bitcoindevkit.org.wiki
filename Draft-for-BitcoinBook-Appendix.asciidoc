@@ -190,76 +190,76 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 === `bdk-cli` optional features:
 **Default options:**
 
-- The `default` feature set is repl and sqlite-db. With the default features, bdk-cli can be used as an air-gapped wallet, and can do everything that doesn't require a network connection
+- The `default` feature set is `repl` and `sqlite-db`. With the `default` features, bdk-cli can be used as an air-gapped wallet, and can do everything that doesn't require a network connection.
 
 ---
-=== Database options:
+=== Database options
 [%header,cols=2*] 
 |===
-|name of feature:
-|description:
+|Feature
+|Description
 
 |`key-value-db` 
-|Sets the wallet databse to a sled db.
+|Use sled db for the wallet database
 
 |`sqlite-db`
-|Sets the wallet databse to a sqlite3 db.
+|Use sqlite3 for the wallet database
 |===
 
-=== Blockchain Backend options:
+=== Blockchain client options:
 [%header,cols=2*] 
 |===
-|name of feature:
-|description:
+|Feature
+|Description
 
 |`rpc` 
-|Connects the wallet to bitcoin core via RPC.
+|Connect to a bitcoin core node via RPC
 
 |`electrum`
-|Connects the wallet to an electrum server.
+|Connect to an electrum server
 
 |`esplora-ureq`
-|Connects the wallet to an esplora server synchronously
+|Connect to an esplora server synchronously
 
 
 |`esplora-reqwest`
-|Connects the wallet to an esplora server asynchronously
+|Connect to an esplora server asynchronously
 
 |`compact_filters`
-|Deploy a BIP-157 node to get blockchain data from the bitcoin p2p network.
+|Connect to the bitcoin P2P network via the BIP-157 light client protocol
 |===
 
 
-=== Extra  Utility Tools:
+=== Extra  Utility Tools
+
 [%header,cols=2*] 
 |===
-|name of feature:
-|description:
+|Feature
+|Description
 
 |`repl` 
-|use bdk-cli as a REPL shell for useful quick manual testing of wallet operations.
+|Enable REPL shell mode for useful quick manual testing of wallet operations
 
 |`compiler`
-|create spending policies using miniscript compiler
+|Enable the miniscript compiler to create spending policies
 
 |`verify`
-| Uses bitcoin consensus to verify transaction at every sync call of the wallet.
+| Verify transaction at every sync call using the bitcoin consensus library
 
 |`reserves`
-| opens up bdk-cli Proof of Reserves operation commands using the bdk-resrves plugin. (requires the electurm feature) 
+| Enable proof of reserves commands using the `bdk-reserves` library (requires the electurm feature) 
 |===
 
-=== Automated Node Backend:
+=== Automated Regtest Node
 [%header,cols=2*] 
 |===
-|name of feature:
-|description:
+|Feature
+|Description
 | `regtest-bitcoin`
-| Auto deploys a regtest bitciond node, connects the wallet, and exposes core rpc commands via bdk-cli node subcommands.
+| Auto deploys a regtest bitciond node, connects the wallet, and exposes core RPC commands via 'node' subcommands
 |`regtest-electrum`
-| Auto deploys electrsd and connected bitcoind nodes, exposes core rpc comamnds via bdk-cli node and providesa wallet connected to local electrsd.
+| Auto deploys electrsd and connected bitcoind nodes, exposes core RPC comamnds via `node` subcommands and connected local electrsd
 |===
-
 
 ---
 === Installation pre-requisites
@@ -310,7 +310,7 @@ $ git clone https://github.com/bitcoindevkit/bdk-cli
 
 
 
-== `bdk-cli` installation Instructions:
+== `bdk-cli` installation Instructions
 
 [NOTE]
 ====
@@ -381,7 +381,7 @@ $ cargo install --path . --features electrum,compiler,repl  --version 0.6.0 bdk-
         
 ````
 
-#### example command-line usage:
+#### Example command-line usage
 
 1) generate a fresh mnemonic and xprv
 2) create descriptor for single sig P2WPKH address
@@ -389,7 +389,7 @@ $ cargo install --path . --features electrum,compiler,repl  --version 0.6.0 bdk-
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 
-## command output
+## Command output
 
 {
   "fingerprint": "f7aa2f71",
