@@ -263,9 +263,9 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 
 ---
 === Installation prerequisites
-- [ ] Linux or macOS machine
-- [ ] Install Rust
+-  Linux or macOS machine
 
+-  Install Rust
 ```zsh
 # install rust using rustup
 
@@ -273,8 +273,8 @@ $ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ```
 
-- [ ] Install sqlite3
-```zsh!
+-  Install sqlite3
+```!
 #sqlite is a database
 
 # for linux machine
@@ -284,10 +284,9 @@ $ apt install sqlite-dev3
 $ brew sqlite
 
 ```
- 
-- [ ] Install `jq` 
 
-```zsh!
+-  Install `jq` 
+```!
 # jq is a tool used for data parsing
 
 # linux machine
@@ -297,43 +296,25 @@ $ apt install jq
 $ brew install jq
 ```
 
-- [ ] Clone `bdk-cli` repo to a local directory
 
-```bash!
-# clone bdk-cli repo folder 
-
-
-$ git clone https://github.com/bitcoindevkit/bdk-cli
-
-```
 ---
 
-== `bdk-cli` installation Instructions
 
-[NOTE]
-====
- Note: `bdk-cli` can be compiled with optional features to suit your experimental needs. 
+== Installation Instructions
 
-====
-
-## Wallet example 1
-### Airgapped wallet app:
+###  Airgapped Wallet Example
 Install the `default` feature to use `bdk-cli` as an airgapped wallet which uses functions that do not require a network connection.
 
-
-#### install method: `default` features
-```zsh!
-# install bdk-cli with default features
-# make sure you are in bdk-cli folder
-        
-$ cargo install --path . --features default --version 0.6.0 bdk-cli
+```!
+# to install bdk-cli with default features
+$ cargo install --version 0.6.0 bdk-cli
         
 ```
 The following command will do two main things
 1) generate a fresh mnemonic and xprv
 2) create descriptor for a single signature wallet
 
-```zsh!
+```!
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 
@@ -348,7 +329,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 ```
 
 3) create receive address
-```zsh!
+```!
 
 $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
@@ -362,18 +343,14 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
 ---
 
-## app wallet example 2
-### Single Signature Wallet with `electrum` testnet backend
+###  Electrum client wallet Example (Testnet)
 
-
-#### install method: `electrum`,`compiler`,`repl` features
-
-```zsh!
-# install with features enabled
+```!
+# to install with features enabled
 # electrum , compiler, and repl fetatures enabled
 
 
-$ cargo install --path . --features electrum,compiler,repl  --version 0.6.0 bdk-cli
+$ cargo install --features electrum  --version 0.6.0 bdk-cli
         
 ````
 
@@ -381,7 +358,7 @@ $ cargo install --path . --features electrum,compiler,repl  --version 0.6.0 bdk-
 
 1) generate a fresh mnemonic and xprv
 2) create descriptor for single sig P2WPKH address
-```zsh!
+```!
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 
@@ -398,7 +375,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 3) enter repl mode
 
-```zsh!
+```!
 
 ## bdk-cli repl mode  is enabled via this command
 $ bdk-cli repl --descriptor $my_descriptor
@@ -430,7 +407,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 ```
 4) create transaction
-```zsh!
+```!
 
 
 ## create a transaction
@@ -456,7 +433,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 
 5) sign transaction
-```zsh!
+```!
 ## sign transaction 
 >> wallet sign --psbt $psbt 
 
@@ -469,7 +446,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 ```
 6)  broadcast transaction
-```zsh!
+```!
 >> wallet broadcast --psbt $signed_psbt
 
 ## output broadcast transaction
@@ -485,19 +462,23 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 ---
 
-## Wallet example 3
-### bdk-cli with `bitcoin-regtest` 
+### Local Regtest Wallet Example  
+
 Note : This feature deploys a `bitcoind` regtest node, intializes the wallet, and exposes the rpc commands via `node` subcommands. The `bdk-cli` wallet and `node` wallet are now able to interact making it suitable for quick wallet testing. 
 
-#### example command-line usage:
+1)  Feature setup
 
-1. Generate mnemonic and xprv
-
-```zsh!
+```!
 ## Make sure to be inside the local bdk-cli folder
 ## To install bdk-cli with feature bitcoind regtest mode
 
 $ cargo install --path . --features regtest-bitcoin,compiler,repl,sqlite-db  --version 0.6.0 bdk-cli
+```
+
+2) Generate mnemonic and xprv
+
+
+```!
 
 ## After Installatation
 ## Generate a new mnemonic and xprv
@@ -515,9 +496,9 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 ```
 
-2. enter repl mode
+2) enter repl mode
 
-```zsh!
+```!
 $ bdk-cli --network regtest repl --descriptor $my_descriptor
 
 ## repl mode activate
@@ -526,7 +507,7 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 
 ```
 
-3. Generate regtest blocks using Node
+3) Generate regtest blocks using Node
 ```
 
 ## generate 101 blocks via node command
