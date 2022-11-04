@@ -335,7 +335,7 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
 ---
 
-###  Electrum client wallet Example (Testnet)
+###  Electrum Client Wallet Example (Testnet)
 
 ```!
 # to install with features enabled
