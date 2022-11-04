@@ -185,14 +185,6 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 
 ---
 
-
-== How to use bdk-cli
-=== `bdk-cli` optional features:
-**Default options:**
-
-- The `default` feature set is `repl` and `sqlite-db`. With the `default` features, bdk-cli can be used as an air-gapped wallet, and can do everything that doesn't require a network connection.
-
----
 === Database options
 [%header,cols=2*] 
 |===
