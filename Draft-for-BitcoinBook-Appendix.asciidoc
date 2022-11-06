@@ -343,23 +343,24 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
 ###  Electrum Client Wallet Example (Testnet)
 
+1) Install with features Electrum Client enabled
+
 ```!
-# to install with features enabled
-# electrum , compiler, and repl fetatures enabled
-
-
 $ cargo install --features electrum  --version 0.6.0 bdk-cli
-        
 ````
 
-#### Example command-line usage
+2) Setup Wallet
 
-1) generate a fresh mnemonic and xprv
-2) create descriptor for single sig P2WPKH address
+```
+-  generate a fresh mnemonic and xprv
+-  create descriptor for single sig P2WPKH address
+
 ```!
 
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
+```
 
+```!
 ## Command output
 
 {
@@ -405,15 +406,12 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 ```
 4) create transaction
+
 ```!
+>> wallet create_tx --to <testnet_address_here>:<amount_of_sats> 
+```
 
-
-## create a transaction
->> wallet create_tx --to testnet_address_here:amount_sats 
-
->> wallet create_tx --to "tb1ql7w62elx9ucw4pj5lgw4l028hmuw80sndtntxt:0" --send_all
-
-
+```!
 ## create transaction output
 
 {
@@ -429,31 +427,31 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-
-5) sign transaction
+5) Sign the Transaction (aka PSBT)
 ```!
-## sign transaction 
 >> wallet sign --psbt $psbt 
+```
 
+```!
 ## output signed transaction
 
 {
   "is_finalized": true,
   "psbt": "cHNidP8BAFIBAAAAAY8caoAKaPG5UVgswfNk0Opk9L0eufBxk46W3TLBQf3CAQAAAAD+////ATNyMAAAAAAAFgAU/52lZ+YvMOqGVPodX71HvvjjvhMZSSQAAAEA3gIAAAAAAQG1KMBiCR5bXpwrrHjgQcakJFF4KtpSkgtCHEh1eyNb8wAAAAAA/v///wLjgpovAgAAABYAFDQaHFFtWVZTPPdHtDN0UP4kZePgoXIwAAAAAAAWABRVSG8mMTdFfDgIySj8Fcub8VXClgJHMEQCIHo/of45qxiExXS2v09sKRsi3rFUroqhyXymYWQ+2XNVAiAu1jAN3IllwUGIOQbOi7FlAVe9dU2jIBVW/wIhzkDkDAEhAh5bClVJE4c4aWTghYwYA6YqVa5/m/rDGltJ0pe7dXfLGUkkAAEBH6FyMAAAAAAAFgAUVUhvJjE3RXw4CMko/BXLm/FVwpYiBgNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6hhMXdOSVAAAgAEAAIAAAACAAAAAAAEAAAABBwABCGsCRzBEAiAy7FAG3flAh34nqWAfvowo4sVI9ek8RvE3Og4YM4lIBQIgENNu7i72WoT82tmmb8Y+xFLRpJxoErHJF4kgM+HPuooBIQNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6gAA"
 }
-
 ```
-6)  broadcast transaction
+
+6)  Broadcast Transaction
 ```!
 >> wallet broadcast --psbt $signed_psbt
+```
 
+```!
 ## output broadcast transaction
 
 {
   "txid": "399953875baee25616ad356fd92ca368d50fe957342024b8f70bf47d7bef45f8"
 }
-
-
 ```
 
 
