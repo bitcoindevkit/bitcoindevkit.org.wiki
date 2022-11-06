@@ -265,14 +265,14 @@ $ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ```
 
--  Install sqlite3
+-  Install `sqlite3`
 ```!
 #sqlite is a database
 
-# for linux machine
+# Linux machine
 $ apt install sqlite-dev3
 
-# for macOS machine
+# macOS machine
 $ brew sqlite
 
 ```
@@ -295,10 +295,10 @@ $ brew install jq
 == Installation Instructions
 
 ###  Airgapped Wallet Example
-Install the `default` feature to use `bdk-cli` as an airgapped wallet which uses functions that do not require a network connection.
+Install the `default` feature to use as an airgapped wallet which enables functions that do not require a network connection.
 
 ```!
-# to install bdk-cli with default features
+
 $ cargo install --version 0.6.0 bdk-cli
         
 ```
@@ -308,8 +308,11 @@ The following command will do two main things
 
 ```!
 
-$ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
+$ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)"
 
+```
+
+```!
 ## command output
 
 {
