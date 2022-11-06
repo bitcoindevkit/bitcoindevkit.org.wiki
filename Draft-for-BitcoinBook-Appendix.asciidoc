@@ -469,26 +469,21 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 Note : This feature deploys a `bitcoind` regtest node, intializes the wallet, and exposes the rpc commands via `node` subcommands. The `bdk-cli` wallet and `node` wallet are now able to interact making it suitable for quick wallet testing. 
 
-1)  Feature setup
+1)  Install with Node Features
 
 ```!
-## Make sure to be inside the local bdk-cli folder
-## To install bdk-cli with feature bitcoind regtest mode
 
-$ cargo install --path . --features regtest-bitcoin,compiler,repl,sqlite-db  --version 0.6.0 bdk-cli
+$ cargo install --features regtest-bitcoin  --version 0.6.0 bdk-cli
 ```
 
-2) Generate mnemonic and xprv
+2) Setup Wallet
 
 
 ```!
-
-## After Installatation
-## Generate a new mnemonic and xprv
-
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
+```
 
-
+```
 ## command output
 
 {
@@ -499,7 +494,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 ```
 
-2) enter repl mode
+3) enter repl mode
 
 ```!
 $ bdk-cli --network regtest repl --descriptor $my_descriptor
@@ -510,7 +505,7 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 
 ```
 
-3) Generate regtest blocks using Node
+4) Generate Regtest Blocks using Node
 ```
 
 ## generate 101 blocks via node command
@@ -534,7 +529,7 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 ]
 ```
 
-4) Get balance from Node wallet
+4) Get Balance from Node Wallet
 
 ```
 ## get balance from bitcoind wallet
@@ -549,14 +544,17 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 ## first sync
 ## second get balance
 ```
-5) Get balance from bdk-cli wallet
+5) Get Balance from bdk-cli Wallet
+
+```
+>> wallet sync
 ```
 
->> wallet sync
-
+```
 ## output
 
 {}
+```
 
 ## bdk-cli wallet get balance
 
@@ -579,6 +577,7 @@ wallet get_balance
 
 ```
 ## generate bdk-cli wallet address
+
 >> wallet get_new_address
 
 ## output
@@ -593,7 +592,7 @@ wallet get_balance
 7) Send funds via Node wallet to bdk-cli wallet
 
 ```
-## send funds from node to bdk-cli wallet 
+## Send Funds from Node to bdk-cli Wallet 
 
 >> node sendtoaddress bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht:100000000
 "bede5951fbb500ab97d0048844560699576c1ac0c5f14c91ae6f88adfd589d38
@@ -603,10 +602,9 @@ wallet get_balance
 >> node generateblock 1
 ```
 
-8) Verify the bdk-cli wallet if transaction was succcessful
+8) Verify the bdk-cli Wallet if Transaction was Succcessful
 
 ```
-
 ## sync bdk-cli wallet again to confirm transaction processed in block
 
 >> wallet sync 
