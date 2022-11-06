@@ -579,12 +579,11 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 7) Generate Address for bdk-cli Wallet
 
 ```
-## generate bdk-cli wallet address
-
 >> wallet get_new_address
 
 ```
 
+```
 ## output
 
 {
@@ -594,7 +593,7 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 
 
 
-8) Send funds via Node wallet to bdk-cli wallet
+8) Send funds via Node Wallet To bdk-cli Wallet
 
 ```
 ## Send Funds from Node to bdk-cli Wallet 
