@@ -295,16 +295,16 @@ $ brew install jq
 == Installation Instructions
 
 ###  Airgapped Wallet Example
-Install the `default` feature to use as an airgapped wallet which enables functions that do not require a network connection.
+1) Install the `default` feature to use as an airgapped wallet which enables functions that do not require a network connection.
 
 ```!
 
 $ cargo install --version 0.6.0 bdk-cli
         
 ```
-The following command will do two main things
-1) generate a fresh mnemonic and xprv
-2) create descriptor for a single signature wallet
+2) The following command will do two main things
+- generate a fresh mnemonic and xprv
+- create descriptor for a single signature wallet
 
 ```!
 
@@ -328,6 +328,10 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
+
+```
+```!
+
 ## command output 
 
 {
@@ -335,7 +339,6 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 }
 
 ```
-
 ---
 
 ###  Electrum Client Wallet Example (Testnet)
