@@ -396,7 +396,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 ```
 
 ```
-## check balance is confirmed
+## Output displays balance is confirmed
 
 {
   "satoshi": {
@@ -408,8 +408,6 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-
-```
 4) Create a Transaction
 
 ```!
@@ -417,7 +415,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 ```
 
 ```!
-## create transaction output
+## Output displays transaction output
 
 {
   "details": {
