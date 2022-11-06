@@ -377,21 +377,25 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 ```
 ## repl mode is on 
+
 >> 
 ```
 
 ```
 ## sync wallet
+
 >> wallet sync
 ```
 
 ```
 ## Output command confirms the wallet is synced
+
 {}
 ```
 
 ```
 ## Check the Balance
+
 >> wallet get_balance
 ```
 
