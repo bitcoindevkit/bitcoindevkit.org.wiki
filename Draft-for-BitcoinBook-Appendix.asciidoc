@@ -529,7 +529,7 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 ]
 ```
 
-4) Get Balance from Node Wallet
+5) Get Balance from Node Wallet
 
 ```
 ## get balance from bitcoind wallet
@@ -544,7 +544,7 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 ## first sync
 ## second get balance
 ```
-5) Get Balance from bdk-cli Wallet
+6) Get Balance from bdk-cli Wallet
 
 ```
 >> wallet sync
@@ -556,10 +556,13 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 {}
 ```
 
+```
 ## bdk-cli wallet get balance
 
 wallet get_balance
+```
 
+```
 ##output
 
 {
@@ -579,6 +582,8 @@ wallet get_balance
 ## generate bdk-cli wallet address
 
 >> wallet get_new_address
+
+```
 
 ## output
 
