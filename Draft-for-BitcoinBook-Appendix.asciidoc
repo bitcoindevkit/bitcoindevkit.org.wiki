@@ -255,7 +255,7 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 
 ---
 
-== Installation Prerequisites
+= Installation Pre-requisites
 -  Linux or macOS machine
 
 -  Install Rust
