@@ -254,6 +254,7 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 |===
 
 ---
+
 == Installation Prerequisites
 -  Linux or macOS machine
 
@@ -292,8 +293,8 @@ $ brew install jq
 ---
 
 
-== Installation Instructions
-=== Wallet Examples
+= Installation Instructions
+== Wallet Examples
 
 ###  Airgapped Wallet Example
 1) Install the `default` feature to use as an airgapped wallet which enables functions that do not require a network connection.
