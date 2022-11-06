@@ -352,12 +352,10 @@ $ cargo install --features electrum  --version 0.6.0 bdk-cli
 
 2) Setup Wallet
 
-```
 -  generate a fresh mnemonic and xprv
 -  create descriptor for single sig P2WPKH address
 
 ```!
-
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 ```
 
@@ -369,29 +367,35 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
   "mnemonic": "matter announce strike embrace few swap top copper clever cricket inform iron blue pave family shop speak unable entry absent system orange blast gate",
   "xprv": "tprv8ZgxMBicQKsPfEPYr6ArHsAZUfjnTuHsuCnMP4FwLCSiZFTxWmiihHz5iR2jiQoh9b6PREJJt3d3azJH44s32kb6UiMmMxpsbe9YEteBx4Q"
 }
-
-
 ```
 
 3) Enter Repl Mode
 
 ```!
-
-## bdk-cli repl mode  is enabled via this command
 $ bdk-cli repl --descriptor $my_descriptor
+```
 
+```
 ## repl mode is on 
 >> 
+```
 
+```
 ## sync wallet
 >> wallet sync
+```
 
-## output command shows wallet is synced
+```
+## Output command confirms the wallet is synced
 {}
+```
 
-## check the balance
+```
+## Check the Balance
 >> wallet get_balance
+```
 
+```
 ## check balance is confirmed
 
 {
@@ -402,7 +406,7 @@ $ bdk-cli repl --descriptor $my_descriptor
     "untrusted_pending": 0
   }
 }
-
+```
 
 
 ```
