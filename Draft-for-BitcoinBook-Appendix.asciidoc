@@ -303,6 +303,7 @@ $ cargo install --version 0.6.0 bdk-cli
         
 ```
 2) The following command will do two main things
+
 - generate a fresh mnemonic and xprv
 - create descriptor for a single signature wallet
 
@@ -323,7 +324,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 ```
 
-3) create receive address
+3) Create a Receive Address
 ```!
 
 $ bdk-cli wallet --descriptor $my_descriptor get_new_address
@@ -347,7 +348,7 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 
 ```!
 $ cargo install --features electrum  --version 0.6.0 bdk-cli
-````
+```
 
 2) Setup Wallet
 
@@ -372,7 +373,7 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 
 ```
 
-3) enter repl mode
+3) Enter Repl Mode
 
 ```!
 
@@ -405,7 +406,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 
 ```
-4) create transaction
+4) Create a Transaction
 
 ```!
 >> wallet create_tx --to <testnet_address_here>:<amount_of_sats> 
@@ -441,7 +442,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-6)  Broadcast Transaction
+6)  Broadcast the Transaction
 ```!
 >> wallet broadcast --psbt $signed_psbt
 ```
