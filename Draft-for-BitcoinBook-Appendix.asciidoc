@@ -257,15 +257,16 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 = Installation Pre-requisites
 -  Linux or macOS machine
 
--  Install Rust
+. Install Rust
++
 ```zsh
 # install rust using rustup
 
 $ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ```
-
--  Install `sqlite3`
+. Install `sqlite3`
++
 ```!
 #sqlite is a database
 
@@ -274,10 +275,9 @@ $ apt install sqlite-dev3
 
 # macOS machine
 $ brew sqlite
-
 ```
-
--  Install `jq` 
+. Install `jq` 
++
 ```!
 # jq is a tool used for data parsing
 
@@ -292,78 +292,49 @@ Note: If you want to remove the cache wallet data at any time use this is the co
 
 ```
 $ rm -rf ~/.bdk-bitcoin
-
 ```
 
 = Installation Instructions and Wallet Examples
 
 ###  Airgapped Wallet Example
-1) Install the `default` feature to use as an airgapped wallet which enables functions that do not require a network connection.
 
+. Install the `default` feature to use as an airgapped wallet which enables functions that do not require a network connection.
++
 ```!
-
-$ cargo install --version 0.6.0 bdk-cli
-        
+$ cargo install --version 0.6.0 bdk-cli        
 ```
-2) The following command will do two main things
 
-- generate a fresh mnemonic and xprv
-- create descriptor for a single signature wallet
-
+. Generate a fresh mnemonic and xprv, and create descriptor for a single signature wallet.
++
 ```!
-
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
-
-```
-
-```!
-## command output
-
 {
   "fingerprint": "f7aa2f71",
   "mnemonic": "matter announce strike embrace few swap top copper clever cricket inform iron blue pave family shop speak unable entry absent system orange blast gate",
   "xprv": "tprv8ZgxMBicQKsPfEPYr6ArHsAZUfjnTuHsuCnMP4FwLCSiZFTxWmiihHz5iR2jiQoh9b6PREJJt3d3azJH44s32kb6UiMmMxpsbe9YEteBx4Q"
 }
-
 ```
-
-3) Create a Receive Address
+. Create a receive address.
++
 ```!
-
 $ bdk-cli wallet --descriptor $my_descriptor get_new_address
-
-
-```
-```!
-
-## command output 
-
 {
   "address": "tb1qdgfsf9mgd8eafga4fkqcxtdewhzlllsr2sj3ez"
 }
-
 ```
 
 ###  Electrum Client Wallet Example (Testnet)
 
-1) Install with features Electrum Client enabled
-
+. Install with feature Electrum Client enabled
++
 ```!
 $ cargo install --features electrum  --version 0.6.0 bdk-cli
 ```
 
-2) Setup Wallet
-
--  generate a fresh mnemonic and xprv
--  create descriptor for single sig P2WPKH address
-
+. Generate a fresh mnemonic and xprv, and create descriptor for single sig P2WPKH address
++
 ```!
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
-```
-
-```!
-## Command output
-
 {
   "fingerprint": "f7aa2f71",
   "mnemonic": "matter announce strike embrace few swap top copper clever cricket inform iron blue pave family shop speak unable entry absent system orange blast gate",
@@ -371,42 +342,28 @@ $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r
 }
 ```
 
-3) Enter Repl Mode
-
+. Enter Repl mode.
++
 ```!
 $ bdk-cli repl --descriptor $my_descriptor
-```
-
-```
-## repl mode is on 
 
 >> 
 ```
 
-```
-## sync wallet
-
+. Sync the wallet.
++
+```!
 >> wallet sync
-```
-
-```
-## Output command confirms the wallet is synced
-
 {}
 ```
 
+. Check the wallet balance.
++
 ```
-## Check the Balance
-
 >> wallet get_balance
-```
-
-```
-## Output displays balance is confirmed
-
 {
   "satoshi": {
-    "confirmed": 3175073,
+    "confirmed": 0,
     "immature": 0,
     "trusted_pending": 0,
     "untrusted_pending": 0
@@ -414,15 +371,51 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-4) Create a Transaction
-
+. Create a new receive address.
++
 ```!
->> wallet create_tx --to <testnet_address_here>:<amount_of_sats> 
+>> wallet get_new_address
+{
+  "address": "tb1qpfz8304uux7vchvcj5vxvujcm0c4pjakvadwhp"
+}
 ```
 
-```!
-## Output displays transaction output
+. Use a bitcoin testnet faucet to send some testnet bitcoin to your above receive address.
 
+. Sync and check the wallet balance until testnet transaction is confirmed.
++
+```!
+>> wallet sync
+{}
+>> wallet get_balance
+{
+  "satoshi": {
+    "confirmed": 0,
+    "immature": 0,
+    "trusted_pending": 0,
+    "untrusted_pending": 12000
+  }
+}
+
+### After faucet transaction is confirmed...
+
+>> wallet sync
+{}
+>> wallet get_balance
+{
+  "satoshi": {
+    "confirmed": 12000,
+    "immature": 0,
+    "trusted_pending": 0,
+    "untrusted_pending": 0
+  }
+}
+```
+
+. Create a transaction to sent all coins back to your testnet faucet.
++
+```!
+>> wallet create_tx --to "<testnet_address_here>:<amount_of_sats>" 
 {
   "details": {
     "confirmation_time": null,
@@ -436,13 +429,10 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-5) Sign the Transaction (aka PSBT)
+. Sign the transaction PSBT (copy/paste above "psbt" value).
++
 ```!
->> wallet sign --psbt $psbt 
-```
-
-```!
-## output signed transaction
+>> wallet sign --psbt "cHNidP8BAFIBAAAAAY8caoAKaPG5UVgswfNk0Opk9L0eufBxk46W3TLBQf3CAQAAAAD+////ATNyMAAAAAAAFgAU/52lZ+YvMOqGVPodX71HvvjjvhMZSSQAAAEA3gIAAAAAAQG1KMBiCR5bXpwrrHjgQcakJFF4KtpSkgtCHEh1eyNb8wAAAAAA/v///wLjgpovAgAAABYAFDQaHFFtWVZTPPdHtDN0UP4kZePgoXIwAAAAAAAWABRVSG8mMTdFfDgIySj8Fcub8VXClgJHMEQCIHo/of45qxiExXS2v09sKRsi3rFUroqhyXymYWQ+2XNVAiAu1jAN3IllwUGIOQbOi7FlAVe9dU2jIBVW/wIhzkDkDAEhAh5bClVJE4c4aWTghYwYA6YqVa5/m/rDGltJ0pe7dXfLGUkkAAEBH6FyMAAAAAAAFgAUVUhvJjE3RXw4CMko/BXLm/FVwpYiBgNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6hhMXdOSVAAAgAEAAIAAAACAAAAAAAEAAAAAAA==" 
 
 {
   "is_finalized": true,
@@ -450,68 +440,58 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-6)  Broadcast the Transaction
+. Broadcast the transaction PSBT (copy/paste above finalized "psbt" value).
++
 ```!
->> wallet broadcast --psbt $signed_psbt
-```
-
-```!
-## output broadcast transaction
+>> wallet broadcast --psbt "cHNidP8BAFIBAAAAAY8caoAKaPG5UVgswfNk0Opk9L0eufBxk46W3TLBQf3CAQAAAAD+////ATNyMAAAAAAAFgAU/52lZ+YvMOqGVPodX71HvvjjvhMZSSQAAAEA3gIAAAAAAQG1KMBiCR5bXpwrrHjgQcakJFF4KtpSkgtCHEh1eyNb8wAAAAAA/v///wLjgpovAgAAABYAFDQaHFFtWVZTPPdHtDN0UP4kZePgoXIwAAAAAAAWABRVSG8mMTdFfDgIySj8Fcub8VXClgJHMEQCIHo/of45qxiExXS2v09sKRsi3rFUroqhyXymYWQ+2XNVAiAu1jAN3IllwUGIOQbOi7FlAVe9dU2jIBVW/wIhzkDkDAEhAh5bClVJE4c4aWTghYwYA6YqVa5/m/rDGltJ0pe7dXfLGUkkAAEBH6FyMAAAAAAAFgAUVUhvJjE3RXw4CMko/BXLm/FVwpYiBgNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6hhMXdOSVAAAgAEAAIAAAACAAAAAAAEAAAABBwABCGsCRzBEAiAy7FAG3flAh34nqWAfvowo4sVI9ek8RvE3Og4YM4lIBQIgENNu7i72WoT82tmmb8Y+xFLRpJxoErHJF4kgM+HPuooBIQNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6gAA"
 
 {
   "txid": "399953875baee25616ad356fd92ca368d50fe957342024b8f70bf47d7bef45f8"
 }
 ```
 
+. Exit REPL mode
++
+```!
+>> exit
+Exiting REPL
+```
+
 ### Local Regtest Wallet Example  
 
 Note : This feature deploys a `bitcoind` regtest node, intializes the wallet, and exposes the rpc commands via `node` subcommands. The `bdk-cli` wallet and `node` wallet are now able to interact making it suitable for quick wallet testing. 
 
-1)  Install with Node Features
-
+. Install with node features.
++
 ```!
-
 $ cargo install --features regtest-bitcoin  --version 0.6.0 bdk-cli
 ```
 
-2) Setup Wallet
-
-
+. Setup wallet.
++
 ```!
 $ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 ```
-
++
 ```
-## command output
-
 {
   "fingerprint": "f7aa2f71",
   "mnemonic": "matter announce strike embrace few swap top copper clever cricket inform iron blue pave family shop speak unable entry absent system orange blast gate",
   "xprv": "tprv8ZgxMBicQKsPfEPYr6ArHsAZUfjnTuHsuCnMP4FwLCSiZFTxWmiihHz5iR2jiQoh9b6PREJJt3d3azJH44s32kb6UiMmMxpsbe9YEteBx4Q"
 }
-
 ```
 
-3) enter repl mode
-
+. Enter repl mode.
++
 ```!
 $ bdk-cli --network regtest repl --descriptor $my_descriptor
-
-## repl mode activate
-
 >>
-
 ```
 
-4) Generate Regtest Blocks using Node
+. Generate 101 regtest blocks using node command.
++
 ```
-
-## generate 101 blocks via node command
-
 >> node generate 101
-
-## output
-
 [
   "0fe8d1b9331a8adab5742dabd57a7b3348b241f6674a862f17dbe9f48a8e38d9",
   "313a0d671b12ad3bfbc700c7202ab115d21567f86961c0e8770c37732ded8854",
@@ -527,42 +507,20 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
 ]
 ```
 
-5) Get Balance from Node Wallet
-
-```
-## get balance from bitcoind wallet
-
+. Get Balance from the regtest bitcoind node wallet.
++
+```!
 >> node getbalance
-
-
-## output
 "50.00000000 BTC"
-
-## to get balance of bdk-cli wallet
-## first sync
-## second get balance
 ```
-6) Get Balance from bdk-cli Wallet
 
-```
+. Sync bdk-cli wallet and get its balance.
++
+```!
 >> wallet sync
-```
-
-```
-## output
-
 {}
-```
-
-```
-## bdk-cli wallet get balance
 
 >> wallet get_balance
-```
-
-```
-##output
-
 {
   "satoshi": {
     "confirmed": 0,
@@ -571,54 +529,35 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
     "untrusted_pending": 0
   }
 }
-
 ```
 
-7) Generate Address for bdk-cli Wallet
-
-```
+. Generate new address for bdk-cli wallet.
++
+```!
 >> wallet get_new_address
-
-```
-
-```
-## output
-
 {
   "address": "bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht"
 }
 ```
 
-
-
-8) Send funds via Node Wallet To bdk-cli Wallet
-
-```
-## Send Funds from Node to bdk-cli Wallet 
-
->> node sendtoaddress bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht:100000000
-"bede5951fbb500ab97d0048844560699576c1ac0c5f14c91ae6f88adfd589d38
+. Send funds via bitcoind node wallet To bdk-cli wallet.
++
+```!
+>> node sendtoaddress "bcrt1q6xqtj9jejw5lz5edcp54mxkstvhh3ekt0n8vht:100000000"
+"bede5951fbb500ab97d0048844560699576c1ac0c5f14c91ae6f88adfd589d38"
 
 ## generate another block to process transaction
 
 >> node generateblock 1
 ```
 
-9) Verify the bdk-cli Wallet if Transaction was Succcessful
-
-```
-## sync bdk-cli wallet again to confirm transaction processed in block
-
+. Verify the bdk-cli wallet transaction was successful.
++
+```!
 >> wallet sync 
-
-## output
-
 {}
 
-## check bdk-cli balance
-
 >> wallet get_balance
-
 {
   "satoshi": {
     "confirmed": 100000000,
@@ -626,8 +565,13 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
     "trusted_pending": 0,
     "untrusted_pending": 0
   }
-}
-        
+} 
+```
+
+. Exit REPL mode.
+```!
+>> exit
+Exiting REPL
 ```
 
 ## Main Modules
