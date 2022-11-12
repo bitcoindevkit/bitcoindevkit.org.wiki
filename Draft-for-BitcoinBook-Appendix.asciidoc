@@ -314,7 +314,7 @@ $ cargo install --version 0.6.0 bdk-cli
 
 ```!
 
-$ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)"
+$ bdk-cli key generate | tee my-key.json ; export XPRV=$(cat my-key.json | jq -r .xprv); export my_descriptor=("wpkh($XPRV/84h/1h/0h/0/*)")
 
 ```
 
@@ -465,10 +465,6 @@ $ bdk-cli repl --descriptor $my_descriptor
   "txid": "399953875baee25616ad356fd92ca368d50fe957342024b8f70bf47d7bef45f8"
 }
 ```
-
-
-
----
 
 ### Local Regtest Wallet Example  
 
