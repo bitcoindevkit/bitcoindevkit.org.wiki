@@ -254,8 +254,6 @@ The https://github.com/bitcoindevkit/bdk-cli:[`bdk-cli`] tool is a powerful ligh
 | Auto deploys connected electrsd and bitcoind nodes, exposes core RPC commands via `node` subcommands
 |===
 
----
-
 = Installation Pre-requisites
 -  Linux or macOS machine
 
@@ -345,7 +343,6 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 }
 
 ```
----
 
 ###  Electrum Client Wallet Example (Testnet)
 
@@ -633,9 +630,6 @@ $ bdk-cli --network regtest repl --descriptor $my_descriptor
         
 ```
 
----
-
-
 ## Main Modules
 
 ### WALLET 
@@ -765,14 +759,14 @@ SUBCOMMANDS:
 ```
 
 
-### links to bdk libraries
+### BDK Links 
 
-https://bitcoindevkit.org/[Bitcoin Dev Kit Site]
+https://bitcoindevkit.org/[Bitcoin Dev Kit Web Site]
 
 https://github.com/bitcoindevkit[Bitcoin Dev Kit Github]
 
 https://github.com/bitcoindevkit/bdk[BDK Main Rust Library]
 
-https://github.com/bitcoindevkit/bdk-ffi[BDK Language Bindings]
-
 https://github.com/bitcoindevkit/bdk-cli[BDK command-line]
+
+https://github.com/bitcoindevkit/bdk-ffi[BDK Language Bindings]
