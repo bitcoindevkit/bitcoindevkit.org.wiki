@@ -357,6 +357,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 
 ```!
 >> wallet get_new_address
+
 {
   "address": "tb1qpfz8304uux7vchvcj5vxvujcm0c4pjakvadwhp"
 }
