@@ -411,11 +411,6 @@ $ bdk-cli repl --descriptor $my_descriptor
   "psbt": "cHNidP8BAFIBAAAAAY8caoAKaPG5UVgswfNk0Opk9L0eufBxk46W3TLBQf3CAQAAAAD+////ATNyMAAAAAAAFgAU/52lZ+YvMOqGVPodX71HvvjjvhMZSSQAAAEA3gIAAAAAAQG1KMBiCR5bXpwrrHjgQcakJFF4KtpSkgtCHEh1eyNb8wAAAAAA/v///wLjgpovAgAAABYAFDQaHFFtWVZTPPdHtDN0UP4kZePgoXIwAAAAAAAWABRVSG8mMTdFfDgIySj8Fcub8VXClgJHMEQCIHo/of45qxiExXS2v09sKRsi3rFUroqhyXymYWQ+2XNVAiAu1jAN3IllwUGIOQbOi7FlAVe9dU2jIBVW/wIhzkDkDAEhAh5bClVJE4c4aWTghYwYA6YqVa5/m/rDGltJ0pe7dXfLGUkkAAEBH6FyMAAAAAAAFgAUVUhvJjE3RXw4CMko/BXLm/FVwpYiBgNTpmmf0AvvDxoT6T0Fg+r3KRFzNkQvAveFBrapNXYH6hhMXdOSVAAAgAEAAIAAAACAAAAAAAEAAAAAAA=="
 }
 ```
-. Verify transaction is in the testnet mempool by using the txid above.
-+
-
-https://mempool.space/testnet[Testnet Mempool]
-
 
 . Sign the transaction PSBT (copy/paste above "psbt" value).
 +
@@ -444,6 +439,11 @@ https://mempool.space/testnet[Testnet Mempool]
 >> exit
 Exiting REPL
 ```
+
+. Verify transaction is in the testnet mempool by using the txid above.
++
+
+https://mempool.space/testnet[Testnet Mempool]
 
 ### Local Regtest Wallet Example  
 
