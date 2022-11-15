@@ -370,9 +370,12 @@ $ bdk-cli repl --descriptor $my_descriptor
 >> wallet sync
 
 {}
+```
 
-### 
+. Check Balance
++
 
+```
 >> wallet get_balance
 
 {
@@ -383,6 +386,8 @@ $ bdk-cli repl --descriptor $my_descriptor
     "untrusted_pending": 12000
   }
 }
+
+```
 
 ### After faucet transaction is confirmed...
 
