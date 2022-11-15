@@ -352,11 +352,9 @@ $ bdk-cli repl --descriptor $my_descriptor
 >> 
 ```
 
-
-```
-
 . Create a new receive address.
 +
+
 ```!
 >> wallet get_new_address
 {
