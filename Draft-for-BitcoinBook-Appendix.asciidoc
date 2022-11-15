@@ -352,27 +352,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 >> 
 ```
 
-. Sync the wallet.
-+
-```!
->> wallet sync
 
-{}
-```
-
-. Check the wallet balance.
-+
-```
->> wallet get_balance
-
-{
-  "satoshi": {
-    "confirmed": 0,
-    "immature": 0,
-    "trusted_pending": 0,
-    "untrusted_pending": 0
-  }
-}
 ```
 
 . Create a new receive address.
@@ -384,14 +364,16 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-. Use a bitcoin testnet faucet to send some testnet bitcoin to your receive address.
+. Use a bitcoin Testnet faucet to send some Testnet bitcoin to your receive address.
 
-. Sync and check the wallet balance until testnet transaction is confirmed.
+. Sync the wallet.
 +
 ```!
 >> wallet sync
 
 {}
+
+### 
 
 >> wallet get_balance
 
