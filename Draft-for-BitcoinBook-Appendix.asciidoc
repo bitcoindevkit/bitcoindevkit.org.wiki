@@ -17,7 +17,7 @@ Below is a summary of the BDK library features. All features and the most flexib
 |Swift
 |Python 
 
-|https://bitcoindevkit.org/descriptors/:[Descriptor] defined spending conditions
+|https://bitcoindevkit.org/descriptors/[Descriptor] defined spending conditions
 |✓
 |✓
 |✓
