@@ -323,6 +323,7 @@ $ bdk-cli wallet --descriptor $my_descriptor get_new_address
 }
 ```
 
+---
 ###  Electrum Client Wallet Example (Testnet)
 
 . Install with feature Electrum Client enabled
@@ -445,6 +446,7 @@ Exiting REPL
 
 https://mempool.space/testnet[Testnet Mempool]
 
+---
 ### Local Regtest Wallet Example  
 
 Note : This feature deploys a `bitcoind` regtest node, intializes the wallet, and exposes the rpc commands via `node` subcommands. The `bdk-cli` wallet and `node` wallet are now able to interact making it suitable for quick wallet testing. 
