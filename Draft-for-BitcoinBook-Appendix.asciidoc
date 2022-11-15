@@ -363,7 +363,7 @@ $ bdk-cli repl --descriptor $my_descriptor
 }
 ```
 
-. Use a bitcoin Testnet faucet to send some Testnet bitcoin to your receive address.
+. Use a bitcoin Testnet faucet to send Testnet bitcoin to your receive address.
 
 . Sync the wallet.
 +
