@@ -393,9 +393,10 @@ $ bdk-cli repl --descriptor $my_descriptor
 . Create a transaction and send all coins back to the Testnet faucet.
 +
 ```!
+### Create transaction to address and give an amount of satoshis
 >> wallet create_tx --to <testnet_address_here>:<amount_of_sats>
 
-### or to send all funds
+### Or to create a transaction and send all funds use send_all flag
 >> wallet create_tx --to "tb1ql7w62elx9ucw4pj5lgw4l028hmuw80sndtntxt:0" --send_all
 
 {
